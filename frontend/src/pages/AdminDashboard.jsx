@@ -2,6 +2,13 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { fetchGuestList, exportCSV, fetchAllEvents } from '../services/api';
 
+const formatDate = (dateStr) => {
+  if (!dateStr) return 'N/A';
+  const date = new Date(dateStr);
+  if (isNaN(date.getTime())) return 'Invalid Date';
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+};
+
 export default function AdminDashboard() {
   const [guests, setGuests] = useState([]);
   const [stats, setStats] = useState({ totalGuests: 0, totalWithPlusOnes: 0 });
@@ -88,7 +95,7 @@ export default function AdminDashboard() {
                   <td className="px-6 py-4 whitespace-nowrap">{g.name}</td>
                   <td className="px-6 py-4 whitespace-nowrap">{g.email}</td>
                   <td className="px-6 py-4 whitespace-nowrap">{g.plusOne ? 'Yes' : 'No'}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{new Date(g.createdAt || g.submittedAt).toLocaleDateString()}</td>
+                  <td className="px-6 py-4 whitespace-nowrap">{formatDate(g.createdAt || g.submittedAt)}</td>
                 </tr>
               ))}
             </tbody>
